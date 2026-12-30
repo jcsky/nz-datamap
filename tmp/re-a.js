@@ -1,0 +1,68 @@
+// realestate.co.nz: run in the built-in browser on a www.realestate.co.nz tab. Fills window.__res.
+window.__res = { running: true };
+(async () => {
+  const CUTOFF = new Date('2026-12-27T09:45:18Z');
+  const KNOWN = new Set(["re-43195323","re-43195324","re-43195328","re-43195422","re-43195428","re-43195429","re-43195440","re-43195442","re-43195443","re-43195444","re-43195456","re-43195460","re-43195469","re-43195473","re-43195474","re-43195475","re-43195478","re-43195483","re-43195494","re-43195499","re-43195502","re-43195505","re-43195510","re-43195511","re-43195513","re-43195522","re-43195527","re-43195529","re-43195538","re-43195539","re-43195545","re-43195548","re-43195550","re-43195565","re-43195583","re-43195593","re-43195599","re-43195613","re-43195617","re-43195618","re-43195622","re-43195625","re-43195627","re-43195632","re-43195638"]);
+  const KEYS = new Set(["102arawa","1032brandon","1036westgate","103beaumonts","103edgewater","103farquhar","1054swanson","1056oruawharo","107nelson","108eaglehurst","10arena","10bballater","10bminaret","10chrisarda","10faram","10kapia","10mangahoe","10mistletoe","10rauriki","10watersfield","1101lynwood","111132stancombe","1115church","111hillpark","1138fairview","1143fruitvale","1146agreatsouth","114hyperion","1152armoy","1161the","1165princes","117aclevedon","117bridge","117favona","119amcleod","119church","11aetherton","11asteen","11kilbryde","11nagra","11thetrack","120christian","123tahere","127jqueens","127leicesterparade","127tahere","12cdublin","12dranuistation","12firebrick","12kawa","12redarches","131aalfriston","132tenapi","1345aswanson","137arthur","139aeroview","13addington","13amsterdam","13bond","13chuia","13earnslaw","13eileennewey","1421hazards","142moncrieff","147pigeonmountain","14dovey","14frederickreece","14g1315mount","14hari","14huamanu","14marengoparkway","14parahau","14triumph","150shirley","152wedgwood","159brangeview","159waiteitei","15atomlinson","15beihlers","15bjoyce","15booralee","15fickling","15fleetwood","15kauri","1628lavelle","165gills","167hattaway","16ajames","16annette","16birchlands","16ironstone","16merlot","16mohua","16ngae","16riversdale","1763cgreatnorth","17aautumn","17amassine","17orona","17perth","17waharau","17waimokoglen","18103swanson","188wattlefarm","18acoronation","18aminton","18jupiter","18lambrown","18mataura","18quiet","1910silvermoon","193long","199gills","199panama","19abutterworth","19bayr","19brennan","19papatahi","1albizia","1cmatakohe","1cmona","1eferguson","1gianicourt","1hooker","1mountlebanon","1parfitt","1prime","204crosegardenapts","209halsey","20atasman","20avolta","20bporuru","20brownlee","20castleford","20fputini","20james","20medvale","20orowaru","20pipitea","20wakaama","2107hobsonville","210newington","2158browns","216miller","2181pigeonmountain","218asunnynook","2191statehighway16","21afreyberg","21mckean","21otehavalley","21thomason","21wellfield","220waverley","223riverside","224jameswalter","2261shirley","226pah","229hill","22astrid","22bbeaufort","22puriri","22roseanne","230bowater","230woodford","231scott","233buscomb","233florence","234westcoast","235shirley","23blueridge","23david","23emotatau","23linwood","240ateatatu","244normandy","248claude","249cambridge","24c132stancombe","24derrimoreheights","24pleasant","24rice","2513manukau","251brangatira","251redoubt","254wairau","25ahenrytaylerrise","25aituaa","25alanbrooke","25emmerdale","25glenveaghpark","25hill","25index","25johnshaw","25keats","25parkinson","25roby","269richardson","26abritton","26costaviva","26milson","26stamfordpark","27bbenlora","27dteatatu","27kairanga","287bondcresent","287hobsonville","28adlam","28bglenorchy","28blackbeech","28chapel","28terry","293massey","29harvest","29noeleen","29whaihua","2develga","2fairlea","2springside","30bmack","30fontenoy","30wingate","3132ekaiparacoasthighway","3135maich","313holly","314cormack","315hunua","318amackenzie","31abecker","31banyan","31evans","31leo","31ngae","31oconnell","3233greatsouth","324renfrew","327mackenzie","329janecowie","32abuller","32agrandevue","32awatts","32mclean","32okurariver","32tarata","32tobruk","33addison","33ajames","33cascades","33hinongaloop","33woodbank","340bahari","344stables","34brandon","34makamaka","34mataroa","350jillian","35269rosedale","355arichardson","35bloom","35bmcannaley","35matata","35rogan","360awhangaparaoa","366gardner","36amorriggia","36helvetia","36johnwalker","36king","36woodbank","37fernbrook","38182flatbushschool","38amaplesden","38apuriri","38bomana","38breaker","38waimai","391bonair","39acentralpark","39bmurphyspark","39cconstable","3addison","3afairfield","3aldersgate","3aparagon","3arapapa","3ashby","3atirconaill","3awindyridge","3b168mokoia","3bevelyn","3bparagon","3corford","3develga","3dscanlen","3e51bprinces","3eparagon","3harry","3hepburn","3noia","3palermo","3riverina","3vivianwilson","404bellersliepanmurehighway","40borams","40chorley","40cvictoria","40tima","410orchard","4113porchester","4135trafalgar","419dmcleod","41kthe","41lippiatt","41mahalo","41mcquarrie","41pah","423bview","42islandview","42mili","42princes","42ranfurly","42vincentmcgrath","432brandon","434westcoast","435rutland","43abodi","43culverwell","43hereford","43oopunga","449cmassey","449hendon","44kauri","44whangamairerise","4518blockhousebay","456salisbury","469archers","46abellfield","46afriesian","46oakdale","46universal","478station","47awauru","47bconstable","47hall","48culverwell","48shellybay","499balmoral","49amclarin","49gills","4beresford","4cnohoanga","4cokataina","4danden","4hinongaloop","4kerewhenua","4massine","4montgomery","4poruru","4royalview","50agladys","50coxhead","50fgreenmeadows","510ridge","51acascades","51thorn","527glenorchy","52milson","536westgate","53boakes","53brucepulman","53divideloop","53manarini","53seacliffe","5554ikara","55pinedale","55rorotu","565weymouth","56delemere","56maplesden","56obrien","56parkwood","57arockfield","57hobart","588cteatatu","58horokaka","59aknights","59aredwood","59avondale","5cclaymore","5farringdon","5geneva","5powell","5rangimarie","5serpent","5tatau","5tui","5waimarie","5william","603amtalbert","60bclayburn","613wagener","61cwestgate","61gloria","620marr","6265greatsouth","62archmillen","62fairview","62glenmarineparade","62lyttelton","62olsen","62pomaria","630calvert","632bwestgate","63kona","63puku","63tiriwa","644carlos","64aeast","64bsymthe","64chichester","65bmanuroa","66cdonovan","66robertson","67peverill","68percy","6aarnhem","6afoster","6fhyde","6lynreta","70belizabeth","70biddle","70ccargill","71fqueen","7233greatnorth","7265greatsouth","72cfairburn","72d","74asolar","76makamaka","77buscomb","77hill","77walmsley","7aramata","7bselsey","7bspears","7cselsey","7cspringside","7esurrey","7grangewood","7oruamano","7sceptre","7silvereye","7tima","80mulgan","81annes","82agibson","82bunion","82isabella","83isabella","83walters","85cobhancresent","86marne","888teatatu","89ninthview","8acosgrave","8albert","8aumarire","8awilliams","8ddelemere","8kawa","8moira","8sloane","9172mcleod","92145greatnorth","92celliot","9968mountain","99kolmar","9asaintjohns","9ayang","9brountree","9dryden","9dsari","9rimu","9waharau","a104gloucester","a15edinburgh","a15tomlinson","a418westcoast","a48jellicoe","a67hunter","a7selsey","a85sandspit","b9poruru","c1viewland","d33patons","e104gloucester","e29jellicoe","e42jellicoe","e449massey"]);
+  const akey = (a) => (a || '').toLowerCase().split(',')[0].replace(/\b(street|st|road|rd|avenue|ave|av|drive|dr|place|pl|crescent|cres|terrace|tce|lane|ln|grove|way|close)\b/g, '').replace(/[^a-z0-9]/g, '');
+  const dups = {};
+  // Shared: read the listing text and pull out the checks, so only short fields leave the browser.
+  const classify = (t) => {
+    const s = t.replace(/\r/g, '');
+    const L = s.toLowerCase();
+    const has = (re) => re.test(L);
+    const glazing = has(/single[- ]glaz/) && !has(/double[- ]glaz/) ? '單層' : has(/double[- ]?glaz|thermal glaz|triple[- ]glaz/) ? (has(/partial(ly)? double|some double|double glazed (in )?(the )?(lounge|living|bedroom)/) ? '部分雙層' : '有') : null;
+    const H = [[/heat[- ]?pumps?|air ?con|split system/, "熱泵"], [/log ?burner|wood ?burner|woodburner|fire ?place|open fire/, '燒柴壁爐'], [/pellet/, '顆粒爐'], [/gas (fire|heater|heating)/, '瓦斯暖爐'], [/ducted|central heating|whole[- ]home heating/, '中央/管道暖氣'], [/under ?floor heating|underfloor/, '地暖'], [/panel heaters?|night store|oil heater|electric heater/, '電暖器'], [/\bhrv\b|\bdvs\b|ventilation system|smart vent|moisture ?master/, '通風系統']];
+    const heating = H.filter(([re]) => has(re)).map(([, n]) => n);
+    const furnished = has(/unfurnished|not furnished/) ? '不附' : has(/partly furnished|partially furnished|part furnished|semi[- ]furnished/) ? '部分' : has(/fully furnished|\bfurnished\b|furniture (is )?(included|provided)/) ? '附傢俱' : null;
+    const garden = has(/fully fenced|fenced (back|rear|front)?\s*(yard|garden|section|lawn)/) ? '有（圍籬）' : has(/garden|back ?yard|front ?yard|\byard\b|lawn|courtyard|outdoor (area|space|living)|section/) ? '有' : null;
+    const insul = has(/healthy homes? (standard|compliant|compliance)|meets? (the )?healthy homes/) ? '符合 Healthy Homes' : has(/insulat/) ? '提到隔熱' : null;
+    const snip = s.split(/(?<=[.!?])\s+|\n+/).filter(x => /glaz|heat|burner|fire|furnish|garden|yard|lawn|toilet|\bwc\b/i.test(x)).map(x => x.trim()).join(' / ').slice(0, 280);
+    return { glazing, heating, furnished, garden, insul, snip };
+  };
+
+  const strip = (h) => (h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  const SEPWC = /(separate|seperate|second|2nd|extra|additional|guest|downstairs|upstairs|two|2)\s+(toilets?|wcs?|w\.c\.?)|toilets?\s*(x|×)\s*2|powder room/i;
+  const api = 'https://platform.realestate.co.nz/search/v1/listings?filter%5Bcategory%5D%5B%5D=res_rent&filter%5Bregion%5D%5B%5D=35&filter%5BbedroomsMin%5D=3&page%5Blimit%5D=100&page%5Boffset%5D=';
+  const out = [], skipped = []; let total = 0, read = 0, stopReason = 'done';
+  try {
+    for (let off = 0; off < 2000; off += 100) {
+      const j = await (await fetch(api + off)).json();
+      total = j.meta.totalResults;
+      const offices = Object.fromEntries((j.included || []).filter(x => x.type === 'office').map(x => [x.id, x.attributes.name]));
+      for (const d of j.data) {
+        read++;
+        const a = d.attributes, id = 're-' + d.id;
+        if (KNOWN.has(id) || new Date(a['published-date']) < CUTOFF) continue;
+        const body = strip(a.description);
+        const baths = a['bathroom-count'] || a['bathrooms-total-count'] || 0, wc = a['bathroom-wc-count'] || 0;
+        const sepWc = wc > 0 || SEPWC.test(body);
+        if ((a['bedroom-count'] || 0) < 3 || (baths < 2 && !sepWc) || (parseInt(((a['price-display'] || '').match(/\$([\d,]+)/) || [0, '0'])[1].replace(/,/g, '')) > 750)) { skipped.push(id); continue; }
+        const ad = a.address || {}, ph = a.photos?.[0];
+        const k = akey(ad['full-address']);
+        if (k && KEYS.has(k)) { dups[id] = [k, (a['website-full-url'] || '').replace('https://www.realestate.co.nz/', '')]; continue; }
+        out.push({ src: 'realestate.co.nz', id, url: a['website-full-url'], listedAt: a['published-date'],
+          address: ad['full-address']?.replace(/, (Canterbury|Auckland)$/, ''), suburb: ad.suburb, lat: parseFloat(ad.latitude), lng: parseFloat(ad.longitude),
+          price: a['price-display'], available: a['available-from-date'], bed: a['bedroom-count'], bath: baths, sepWc,
+          type: a['listing-sub-type'], agency: (d.relationships?.offices?.data || []).map(o => offices[o.id]).filter(Boolean).join('、') || '私人刊登',
+          photo: ph ? 'https://mediaserver.realestate.co.nz' + ph['base-url'] + '.crop.400x300.jpg' : null,
+          extra: [a['parking-garage-count'] && ('車庫' + a['parking-garage-count']), a['study-count'] && ('書房' + a['study-count'])].filter(Boolean).join('、'),
+          _ph: (a.photos || []).slice(0, 20).map(p => p['base-url']), _txt: body, zone: (a.schools || []).filter(s => s['in-zone']).map(s => s['organization-name']).slice(0, 6), ...classify(body) });
+      }
+      if (off + 100 >= total) break;
+    }
+  } catch (e) { stopReason = 'error: ' + e.message; }
+  window.__res = { dups, src: 'realestate.co.nz', total, read, stopReason, count: out.length, skippedIds: skipped, items: out };
+})();
+// Read back in chunks: window.__compact(0, 30)
+window.__compact = (from, to) => JSON.stringify((window.__res.items || []).slice(from, to).map(x => { const o = { ...x }; delete o.src; delete o.suburb; delete o._ph; delete o._txt;
+  o.url = o.url.replace('https://www.realestate.co.nz/', '').replace('https://www.trademe.co.nz/a/property/residential/rent/auckland/', '');
+  o.photo = o.photo && o.photo.replace('https://mediaserver.realestate.co.nz/listings/', '').replace('https://trademe.tmcdn.co.nz/photoserver/med/', '').replace('.crop.400x300.jpg', '').replace(/\.jpg$/, '');
+  o.snip = (o.snip || '').slice(0, 90); o.address = (o.address || '').replace(/, (Christchurch City|Auckland City|North Shore City|Waitakere City|Manukau City)$/, '').replace(/ ,/g, ',');
+  o.agency = (o.agency || '').replace(/,? \(Licensed: REAA 2008\)/g, '').replace(/ Ltd/g, '');
+  if (o.zone) o.zone = o.zone.filter(z => !/High|College|Year 9|Year 11|Intermediate/.test(z)).slice(0, 3);
+  if (o.lat) { o.lat = +(+o.lat).toFixed(5); o.lng = +(+o.lng).toFixed(5); }
+  for (const k in o) if (o[k] === null || o[k] === '' || (Array.isArray(o[k]) && !o[k].length)) delete o[k];
+  o.listedAt = (o.listedAt || '').slice(0, 16); return o; })).replace(/"(\w+)":/g, '$1:');
+'started'
+
